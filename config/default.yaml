@@ -1,0 +1,88 @@
+# MiMo Swarm — Default Configuration
+# ====================================
+
+swarm:
+  name: "mimo-swarm"
+  version: "1.0.0"
+
+kernel:
+  max_agents: 1000
+  heartbeat_interval: 5.0
+  health_check_interval: 10.0
+  task_timeout: 300.0
+  max_retries: 3
+  self_heal_enabled: true
+  auto_scale: true
+  min_agents: 8
+  scale_up_threshold: 0.8
+  scale_down_threshold: 0.2
+
+agents:
+  # Core agents spawned at boot
+  core:
+    - coordinator
+    - worker
+    - scout
+    - analyst
+    - optimizer
+    - guardian
+    - reporter
+    - healer
+
+  # Default agent configuration
+  defaults:
+    max_concurrent_tasks: 10
+    model: "mimo-v2.5-pro"
+    timeout: 300.0
+
+  # Agent-specific overrides
+  coordinator:
+    max_concurrent_tasks: 20
+  worker:
+    max_concurrent_tasks: 10
+  scout:
+    max_concurrent_tasks: 15
+  analyst:
+    max_concurrent_tasks: 8
+  optimizer:
+    max_concurrent_tasks: 5
+  guardian:
+    max_concurrent_tasks: 10
+  reporter:
+    max_concurrent_tasks: 5
+  healer:
+    max_concurrent_tasks: 5
+
+communication:
+  max_history: 10000
+  message_ttl: 30.0
+
+consensus:
+  default_protocol: "majority"
+  leader_election_timeout: 10.0
+
+load_balancer:
+  strategy: "adaptive"
+  rebalance_interval: 60.0
+
+monitor:
+  retention_seconds: 3600
+  alert_thresholds:
+    cpu_usage: { warning: 70, error: 85, critical: 95 }
+    memory_usage: { warning: 70, error: 85, critical: 95 }
+    error_rate: { warning: 0.05, error: 0.1, critical: 0.2 }
+
+security:
+  rate_limit:
+    default_max_requests: 100
+    default_window_seconds: 60.0
+  anomaly_threshold: 1.0
+
+gateway:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins: ["*"]
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)-7s | %(name)s | %(message)s"
